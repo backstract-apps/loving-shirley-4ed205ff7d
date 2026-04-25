@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: loving-shirley-4ed205ff7d-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-5e353a-coll-070a8898b97a47dc9555ca8b58f1b2b1/ # e.g. /infallible-naveen-... loving-shirley-4ed205ff7d/
+  scaleTargetRef:
+    name: loving-shirley-4ed205ff7d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: loving-shirley-4ed205ff7d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
